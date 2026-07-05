@@ -1,23 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
 function App() {
+
+  const [search, setSearch] = useState("");
+
+  const movies = [
+    "Avatar",
+    "Titanic",
+    "Avengers",
+    "Joker",
+    "Inception"
+  ];
+
+  const filteredMovies = movies.filter((movie) =>
+    movie.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "20px" }}>
+      <h1>Streamify – Student Demo</h1>
+
+      <input
+        type="text"
+        placeholder="Search movie"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <ul>
+        {filteredMovies.map((movie, index) => (
+          <li key={index}>{movie}</li>
+        ))}
+      </ul>
     </div>
   );
 }
